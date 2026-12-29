@@ -15,12 +15,12 @@ FIXTURE = ROOT / "tests" / "fixtures" / "vplanet-output" / "documentation-exampl
 class VPLanetOutputAdapterTests(unittest.TestCase):
 
     def test_dimensionless_output_column_preserves_empty_unit(self) -> None:
-        log_text = (
-            "----- BODY: Earth -----\\n"
-            "Output Order: Time[year] Eccentricity[] Inc[deg]\\n"
-        )
+        log_text = """----- BODY: Earth -----
+Output Order: Time[year] Eccentricity[] Inc[deg]
+"""
         columns = parse_log_output_orders(log_text)["Earth"]
         self.assertEqual(columns[1], {"name": "Eccentricity", "unit": ""})
+
     def test_documented_headerless_output_fixture_validates(self) -> None:
         result = validate_run(FIXTURE)
         self.assertEqual(result["validation_status"], "passed")
