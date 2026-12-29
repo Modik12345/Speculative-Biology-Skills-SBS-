@@ -1,0 +1,22 @@
+# TEST-ONLY: reduced star + two-planet secular-orbit interface smoke candidate
+sSystemName               plan01-smoke
+iVerbose                  5
+bOverwrite                1
+saBodyFiles               sun.in earth.in mars.in
+
+# Input/output units
+sUnitMass                 solar
+sUnitLength               AU
+sUnitTime                 year
+sUnitAngle                deg
+bDoLog                    1
+iDigits                   16
+dMinValue                 1e-10
+
+# Short executable smoke interval; not a scientific evolution horizon
+bDoForward                1
+bDoBackward               0
+bVarDt                    1
+dEta                      0.01
+dStopTime                 100
+dOutputTime               10
