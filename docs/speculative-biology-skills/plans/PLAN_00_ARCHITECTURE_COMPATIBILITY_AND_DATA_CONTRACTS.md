@@ -90,7 +90,7 @@ Plan 01 получает schema skeleton StellarSystem, tool compatibility regis
 - Ссылка master-plan на `wizzeh/skills/skills/specbio` проверена: это portable skill для Ellieworld, не универсальная библиотека или solver. Файлы `SKILL.md` и `references/constraints.md` доступны; проектные документы `phylogeny.md`, `naming-morphemes.md`, `mat-bestiary.md`, `ocean-ecology.md` в этом upstream-репозитории отсутствуют. Skill лицензирован GPL-3.0, поэтому его текст не скопирован в MIT SBS; сохранены ссылка и точные SHA.
 - Старый `PLAN_specbio_worldcodex_integration.md` отсутствует в доступном целевом `main`; Plan 09 остаётся источником намерения выполнить world-agnostic refactor, но не заменяет проверку реального исходного проекта.
 - Solver versions and commit pins, CI contract, schema registry and local-run policy are documented in architecture. Никаких scientific models не запускалось.
-- GitHub Actions для PR завершились успешно: `CI` выполнил `tools/validate_repo.py` и 8 unit/fixture tests (`Ran 8 tests ... OK`); `Validate result manifests` завершился с `PASS`, 0 manifests checked и 0 errors.
+- GitHub Actions для PR завершились успешно: `CI` выполнил `tools/validate_repo.py` и 12 unit/fixture tests (`Ran 12 tests in 0.445s — OK`); `Validate result manifests` завершился с `PASS`, 0 manifests checked и 0 errors. Последние проверенные запуски: CI #5 (52479053975) и Validate result manifests #5 (52479053904).
 - Эти проверки подтверждают структуру/контракты и валидатор пустого индекса; они не являются запуском научных solver-моделей или проверкой runtime-интеграции Codex/Claude.
 
 ## 9. Начальный запрос для нового чата
