@@ -1,6 +1,6 @@
 # Handoff — Plan 00: Architecture, compatibility and data contracts
 
-**Status: PARTIAL**  
+**Status: DONE (Plan 00 scope)**  
 **Date:** 2026-12-29  
 **Base branch:** main  
 **Base SHA:** c003c0469577af36d0eda10dc9ae7d8362f1c8b6  
@@ -44,22 +44,22 @@
 
 | Check | Result | Evidence / notes |
 |---|---|---|
-| Repository, schema definitions, skills/frontmatter, local Markdown links and pinned Actions | PASS | Latest PR run `CI` #5 (52479053975), job `contracts-and-skills`; `python tools/validate_repo.py` printed `Repository validation passed.` |
-| Contract/unit and fixture tests | PASS | `python -m unittest discover -s tests -v`; 12 tests ran, all passed (`Ran 12 tests in 0.445s`, `OK`). |
-| Result-index validator | PASS (empty initial index) | `python tools/validate_results.py --report ...`; latest PR run `Validate result manifests` #5 (52479053904): 0 manifests checked, 0 errors; report uploaded as Actions artifact. |
-| Pull-request GitHub Actions | PASS | `CI` run 52479053975 and `Validate result manifests` run 52479053904 both completed with conclusion `success` on the then-current PR head. |
-| Release packaging workflow | NOT RUN | Tag-triggered; no release tag was created as part of Plan 00. |
-| Solver smoke tests | NOT RUN | Explicitly outside Plan 00; no scientific models executed. |
-| Codex/Claude live host invocation | NOT RUN | Host mapping is source-inspection/design only; no live runtime test was claimed. |
+| Repository, schema definitions, skills/frontmatter, local Markdown links and pinned Actions | PASS | PR run `CI` #12 (52482139352), job `contracts-and-skills`; `python tools/validate_repo.py` completed successfully on head `f459811cebb201645090caed04f719fd33f882fc`. |
+| Contract/unit and fixture tests | PASS | Same CI job: `python -m unittest discover -s tests -v`; 12 tests ran, all passed (`Ran 12 tests in 0.516s`, `OK`). |
+| Result-index validator | PASS (empty initial index) | PR run `Validate result manifests` #12 (52482139214): 0 manifests checked, 0 errors; report uploaded as Actions artifact. |
+| Pull-request GitHub Actions | PASS | CI run 52482139352 and Validate result manifests run 52482139214 both completed with conclusion `success`. |
+| Release packaging workflow | NOT RUN — not a Plan 00 blocker | Tag-triggered; no release tag was created. Workflow definition is present; release artifact packaging belongs to a future release. |
+| Solver smoke tests | NOT RUN — out of scope | Plan 00 explicitly does not run scientific models; adapters are accurately marked designed/unverified. |
+| Codex/Claude live host invocation | NOT RUN — not claimed | Plan 00 defines the host boundary and responsibility mapping from source inspection. It does not claim end-to-end live host parity. |
 
 ## Resolved findings and remaining limits
 
-1. **Historical integration plan:** recovered from the author's saved project materials and committed unchanged to this branch at `docs/speculative-biology-skills/reference/PLAN_specbio_worldcodex_integration.md`. It was not present on the initial target `main` because it had not been copied there; no external source repository is needed for this document.
-2. **Ellieworld provenance:** the public upstream skill `wizzeh/skills` is confirmed as an Ellieworld-specific Agent Skill. Its referenced phylogeny, naming, bestiary and full world/ecology documents are not included in the inspected public repository. No authoritative public Ellieworld project repository has been identified. This remains a scoped unknown for a complete Plan 09–10 fixture; it does not block Plan 00 architecture.
-3. **ExoPlaSim versions:** PyPI 3.4.2 is the latest published package and the official docs are labelled 3.4.2. The inspected GitHub release tag v3.4.1 and source commit metadata are different channels, not a contradiction in the published package. No ExoPlaSim run was performed; Plan 05 must pin an exact source distribution or immutable commit.
-4. **Landlab grid evidence:** official documentation demonstrates `FlowAccumulator` with `DepressionFinderAndRouter` on `IcosphereGlobalGrid`. This is limited evidence only. Erosion, hillslope diffusion, sediment transport/deposition and coastline components have not been tested on the SBS target grid; Plan 06 owns those component-level smoke tests, scaling checks and water/sediment budgets.
+1. **Historical integration plan:** restored from the author's saved project materials and committed unchanged to `docs/speculative-biology-skills/reference/PLAN_specbio_worldcodex_integration.md`. The prior absence from `main` was a missing-copy issue, not a missing or unknown source document.
+2. **Ellieworld provenance:** the public upstream `wizzeh/skills` repository contains an Ellieworld-specific Agent Skill and condensed planetary constraints, but not the source world's full phylogeny, naming lexicon, bestiary or world/ecology documents. No authoritative public Ellieworld repository was identified in the checked sources. This limits a complete legacy fixture in Plans 09–10; it is not a blocker to Plan 00 or Plan 01. The later plans now explicitly require a `PARTIAL` fixture when canonical source material is unavailable and prohibit invented canon.
+3. **ExoPlaSim versions:** PyPI's latest published package is 3.4.2 (2025-01-02), and the official docs are labelled 3.4.2. The inspected GitHub release tag v3.4.1 and source commit metadata are separate version channels. The PyPI sdist SHA-256 is recorded in the compatibility register; Plan 05 must pin and verify that archive or an immutable source commit.
+4. **Landlab grid evidence:** the official IcosphereGlobalGrid example demonstrates `FlowAccumulator` with `DepressionFinderAndRouter`. This is limited evidence only. Erosion, hillslope diffusion, sediment transport/deposition and coastline components remain untested on the SBS target grid; Plan 06 owns their component-level smoke tests, scaling checks and water/sediment budgets.
 
-**Why status remains PARTIAL:** Plan 00 has not performed live Codex/Claude host invocation tests or tag-based release packaging. These items remain `NOT RUN`; no live host parity or release workflow success is claimed. They are separate from the corrected provenance/version/grid findings. The Plan 00 architectural baseline is usable by Plan 01.
+**Closure decision:** the Plan 00 acceptance criteria are met: architecture, contracts, host responsibility mapping, version/status register, environment boundaries, artifact policy, repository layout, CI/validation workflows and handoff are present and validated. The NOT RUN items above do not violate Plan 00's scope; they remain explicit future execution/verification tasks. PR #1 remains Draft and awaits author review/merge; `main` has not been modified.
 
 ## Plan 01 entry package
 
