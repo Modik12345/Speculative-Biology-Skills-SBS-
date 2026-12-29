@@ -92,3 +92,12 @@ Each file is pinned to K-Dense-AI/scientific-agents@98c7fae46648724e1a43a1f2b207
 - The exact official ExoPlaSim feature roadmap for multi-star/N-body climate forcing was not accepted as verified in Plan 00. Treat that capability as unsupported/unverified until the required forcing interface is tested.
 
 These are explicit unknowns, not implied compatibility.
+
+
+### Follow-up search for the missing Specbio project source
+
+The earlier project reference and the old filename `PLAN_specbio_worldcodex_integration.md` were searched across the repositories and code-search results accessible to both connected GitHub accounts. The filename appears only as a reference in the current master-plan and Plan 00; no source file or separate Ellieworld repository was found.
+
+A repository-name search returned [AzoeDesarrollos/SpecBio](https://github.com/AzoeDesarrollos/SpecBio). Its README describes a small project for simulating populations from Primer's equations; searches of its default branch found no Ellieworld, phylogeny, naming, bestiary or SBS integration material. It is not the Specbio/Ellieworld source intended by this project and is excluded.
+
+This is a scoped search of the connected accounts and indexed public repositories, not proof that no private, unindexed or renamed copy exists elsewhere. The source remains an author-provided input needed to verify the downstream Specbio adapter.
