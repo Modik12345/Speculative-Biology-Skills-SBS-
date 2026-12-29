@@ -1,0 +1,12 @@
+---- INITIAL SYSTEM PROPERTIES ----
+----- BODY: sun -----
+Active Modules: STELLAR
+Output Order: Time[year] LXUVStellar[LSUN]
+----- BODY: venus -----
+Active Modules: ATMESC
+Output Order: Time[year] SurfWaterMass[TO] OxygenMantleMass[bars]
+---- FINAL SYSTEM PROPERTIES ----
+----- BODY: sun -----
+Active Modules: STELLAR
+----- BODY: venus -----
+Active Modules: ATMESC
