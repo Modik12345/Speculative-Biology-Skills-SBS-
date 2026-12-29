@@ -625,7 +625,7 @@
           "$ref": "#/$defs/Measurement"
         },
         "spectrum": {
-          "$ref": "#/$defs/FieldReference"
+          "$ref": "#/$defs/DataAvailability"
         },
         "activity": {
           "type": "object",
@@ -637,6 +637,18 @@
             "type": "object",
             "additionalProperties": true
           }
+        },
+        "metallicity": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "stellar_rotation_period": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "evolution_history": {
+          "$ref": "#/$defs/DataAvailability"
+        },
+        "activity_history": {
+          "$ref": "#/$defs/DataAvailability"
         }
       },
       "required": [
@@ -660,8 +672,15 @@
           "$ref": "#/$defs/Measurement"
         },
         "eccentricity": {
-          "type": "number",
-          "minimum": 0
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "$ref": "#/$defs/Measurement"
+            }
+          ]
         },
         "inclination": {
           "$ref": "#/$defs/Measurement"
@@ -753,6 +772,12 @@
                   },
                   "radius": {
                     "$ref": "#/$defs/Measurement"
+                  },
+                  "spin_state": {
+                    "$ref": "#/$defs/SpinState"
+                  },
+                  "tidal_assessment": {
+                    "$ref": "#/$defs/TidalAssessment"
                   }
                 },
                 "required": [
@@ -784,6 +809,23 @@
                 },
                 "covariance": {
                   "$ref": "#/$defs/FieldReference"
+                },
+                "solver": {
+                  "$ref": "#/$defs/ToolReference"
+                },
+                "modules": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "stability_assessment": {
+                  "$ref": "#/$defs/OrbitalAssessment"
+                },
+                "resonance_assessment": {
+                  "$ref": "#/$defs/OrbitalAssessment"
                 }
               },
               "required": [
@@ -793,11 +835,13 @@
               ]
             },
             "radiation_environment": {
-              "type": "object",
-              "additionalProperties": true
+              "$ref": "#/$defs/RadiationEnvironment"
             },
             "stellar_evolution_model": {
               "$ref": "#/$defs/ToolReference"
+            },
+            "time_context": {
+              "$ref": "#/$defs/TimeContext"
             }
           },
           "required": [
@@ -2229,6 +2273,334 @@
             }
           ]
         }
+      ]
+    },
+    "DataAvailability": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/FieldReference"
+        },
+        {
+          "$ref": "#/$defs/UnknownValue"
+        }
+      ]
+    },
+    "OrbitalAssessment": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "assessed",
+            "partial",
+            "unsupported",
+            "blocked",
+            "unknown"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time_horizon": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "stable_windows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "$ref": "#/$defs/Measurement"
+              },
+              "end": {
+                "$ref": "#/$defs/Measurement"
+              },
+              "status": {
+                "enum": [
+                  "stable",
+                  "unstable",
+                  "marginal",
+                  "unknown"
+                ]
+              },
+              "method": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "start",
+              "end",
+              "status"
+            ]
+          }
+        },
+        "resonance_pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "body_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Identifier"
+                },
+                "minItems": 2
+              },
+              "period_ratio": {
+                "type": "object",
+                "properties": {
+                  "numerator": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "denominator": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "numerator",
+                  "denominator"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "confirmed",
+                  "possible",
+                  "excluded",
+                  "unknown"
+                ]
+              },
+              "method": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "body_ids",
+              "status"
+            ]
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FieldReference"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "method",
+        "limitations"
+      ]
+    },
+    "SpinState": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "measured",
+            "derived",
+            "hypothesis",
+            "unknown"
+          ]
+        },
+        "state": {
+          "enum": [
+            "free",
+            "synchronous",
+            "spin_orbit_resonance",
+            "chaotic",
+            "unknown"
+          ]
+        },
+        "rotation_period": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "obliquity": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "epoch_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "method": {
+          "type": "string"
+        },
+        "evidence_ref": {
+          "$ref": "#/$defs/FieldReference"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "state"
+      ]
+    },
+    "TidalAssessment": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "assessed",
+            "partial",
+            "unsupported",
+            "blocked",
+            "unknown"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lock_status": {
+          "enum": [
+            "locked",
+            "not_locked",
+            "candidate",
+            "unknown"
+          ]
+        },
+        "forcing_history": {
+          "$ref": "#/$defs/DataAvailability"
+        },
+        "evolution_history": {
+          "$ref": "#/$defs/DataAvailability"
+        },
+        "time_horizon": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FieldReference"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "method",
+        "lock_status",
+        "limitations"
+      ]
+    },
+    "RadiationEnvironment": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "complete",
+            "partial",
+            "unknown",
+            "unsupported"
+          ]
+        },
+        "time_context": {
+          "$ref": "#/$defs/TimeContext"
+        },
+        "source_spectra": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "star_id": {
+                "$ref": "#/$defs/Identifier"
+              },
+              "representation": {
+                "enum": [
+                  "observed",
+                  "modelled",
+                  "blackbody",
+                  "other",
+                  "unknown"
+                ]
+              },
+              "spectrum": {
+                "$ref": "#/$defs/DataAvailability"
+              },
+              "bolometric_luminosity_history": {
+                "$ref": "#/$defs/DataAvailability"
+              },
+              "xuv_luminosity_history": {
+                "$ref": "#/$defs/DataAvailability"
+              },
+              "activity_history": {
+                "$ref": "#/$defs/DataAvailability"
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "star_id",
+              "representation",
+              "spectrum"
+            ]
+          }
+        },
+        "body_irradiation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "body_id": {
+                "$ref": "#/$defs/Identifier"
+              },
+              "bolometric_flux_history": {
+                "$ref": "#/$defs/DataAvailability"
+              },
+              "spectral_flux_history": {
+                "$ref": "#/$defs/DataAvailability"
+              },
+              "xuv_flux_history": {
+                "$ref": "#/$defs/DataAvailability"
+              },
+              "source_resolved_history": {
+                "$ref": "#/$defs/DataAvailability"
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "body_id",
+              "bolometric_flux_history",
+              "spectral_flux_history",
+              "xuv_flux_history"
+            ]
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "source_spectra",
+        "body_irradiation",
+        "limitations"
       ]
     }
   }
