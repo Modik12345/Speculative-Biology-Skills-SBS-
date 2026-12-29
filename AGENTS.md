@@ -8,6 +8,23 @@
 - Keep unknowns explicit. Do not fabricate upstream repositories, versions, solver capability, numerical outputs, or test results.
 - Open a stage branch and a pull request; do not make stage changes directly on main.
 
+## Bounded research and source reuse
+
+- Research only what is required to satisfy an explicit task or acceptance criterion in the active stage. Do not expand the investigation into adjacent topics merely because they might be interesting or useful later.
+- Reuse sources, URLs, repository paths, versions, and compatibility findings already recorded in the repository or current handoff. Do not search for or fetch the same source again unless its contents may have changed, the existing reference is broken/incomplete, or the task explicitly requires independent re-verification.
+- Do not repeatedly search for an item after a reasonable, documented search has failed. Record the search scope, queries/locations checked, date, and outcome once; mark the item as unavailable/unverified and continue with the work that can be completed.
+- Do not invent additional search avenues, mirror hunts, speculative filenames, or alternative sources to eliminate every unknown. Further investigation of a documented gap requires an explicit instruction from the user or a concrete reason that could materially change an active-stage decision.
+- Distinguish "not found in the sources checked" from "does not exist". Never present a bounded negative search as proof of non-existence.
+- When a required external source is unavailable, use only verified available material, preserve provenance, mark missing facts as unknown, and define a limited fixture/placeholder only if the active plan permits it. Do not fabricate canon or block unrelated acceptance criteria indefinitely.
+
+## Stage boundaries and stop conditions
+
+- A task is bounded by the single active stage named by the user or the current approved handoff. Do not perform work from a later stage in the same run/chat unless the user explicitly asks for it.
+- Do not automatically start, partially implement, research, scaffold, or prepare the next plan after completing the active plan. This prohibition includes "while we're here" improvements and downstream tasks that appear to be obvious follow-ups.
+- Once the active stage's acceptance criteria are met, run only its required verification, update its handoff/status, summarize completed work and remaining out-of-scope items, and STOP. Wait for the user's explicit instruction before opening or starting another stage.
+- If the active stage cannot be completed, report the exact blocker, evidence, and smallest required user decision. Do not silently switch to another stage.
+- A mention of later plans in documentation is for dependency tracking only; it is not authorization to execute them.
+
 ## Data and science
 
 - Every scientific value must carry units, a method/source, provenance, uncertainty or an explicit reason why uncertainty is unavailable, and an epistemic status.
