@@ -15,6 +15,12 @@
 
 **Входные данные:** Current Specbio SKILL.md, constraints.md, phylogeny/naming/bestiary/ocean ecology docs where accessible; WorldBiogeographyInput schema; classification registry baseline.
 
+### Ellieworld source availability
+
+The public upstream `wizzeh/skills/skills/specbio` contains the Specbio instructions and the condensed `references/constraints.md`, but not the linked canonical files `phylogeny.md`, `naming-morphemes.md`, `mat-bestiary.md`, `ocean-ecology.md`, `ellieworld.md` or the IR-photosynthesis design. No authoritative public Ellieworld source repository has been identified in the checked material. Do not treat `wizzeh/skills` as the complete world project, and do not infer missing organisms, clades, names or ecology.
+
+The `constraints.md` facts may be preserved as a **partial Ellieworld profile/fixture**. The full legacy fixture and a claim that existing biology has been preserved require canonical project files or an author-approved export. If those remain unavailable, complete the world-agnostic input/skill architecture where possible, record legacy migration coverage as `PARTIAL`, preserve all actually available source material, and leave the missing canon as an explicit author input rather than inventing it.
+
 **Навыки:** Specbio skill itself; Codex `writing-science`, `auditing-physics`, `interrogating-design`, `canon-rules`, `cross-checking`; K-Dense `astrobiologist`, `biogeochemist`.
 
 **Программы и библиотеки:** Agent Skills format (`SKILL.md`) with canonical Codex location `.agents/skills/<skill-id>/`; host adapters only for explicitly supported agent environments. Schema/validation tooling from Plan 00. Avoid additional biology runtime packages unless required by a defined output contract.
