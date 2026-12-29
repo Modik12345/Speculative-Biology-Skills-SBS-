@@ -43,10 +43,10 @@
 
 | Check | Result | Evidence / notes |
 |---|---|---|
-| Repository, schema definitions, skills/frontmatter, local Markdown links and pinned Actions | PASS | PR run `CI` #1, job `contracts-and-skills`; `python tools/validate_repo.py` printed `Repository validation passed.` |
-| Contract/unit and fixture tests | PASS | `python -m unittest discover -s tests -v`; 12 tests ran, all passed. |
-| Result-index validator | PASS (empty initial index) | `python tools/validate_results.py --report ...`; 0 manifests checked, 0 errors; report uploaded as Actions artifact. |
-| Pull-request GitHub Actions | PASS | `CI` run 52473745330 and `Validate result manifests` run 52473745233 both completed with conclusion `success`. |
+| Repository, schema definitions, skills/frontmatter, local Markdown links and pinned Actions | PASS | Latest PR run `CI` #5 (52479053975), job `contracts-and-skills`; `python tools/validate_repo.py` printed `Repository validation passed.` |
+| Contract/unit and fixture tests | PASS | `python -m unittest discover -s tests -v`; 12 tests ran, all passed (`Ran 12 tests in 0.445s`, `OK`). |
+| Result-index validator | PASS (empty initial index) | `python tools/validate_results.py --report ...`; latest PR run `Validate result manifests` #5 (52479053904): 0 manifests checked, 0 errors; report uploaded as Actions artifact. |
+| Pull-request GitHub Actions | PASS | `CI` run 52479053975 and `Validate result manifests` run 52479053904 both completed with conclusion `success` on the then-current PR head. |
 | Release packaging workflow | NOT RUN | Tag-triggered; no release tag was created as part of Plan 00. |
 | Solver smoke tests | NOT RUN | Explicitly outside Plan 00; no scientific models executed. |
 | Codex/Claude live host invocation | NOT RUN | Host mapping is source-inspection/design only; no live runtime test was claimed. |
