@@ -1,0 +1,11 @@
+# TEST-ONLY stellar model input based on pinned VPLanet Quickstart/StellarEvol examples
+sName                     sun
+saModules                 stellar
+dMass                     1.0
+dAge                      5e7
+sStellarModel             baraffe
+dSatXUVFrac               1.e-3
+dSatXUVTime               1.e8
+dSemi                     0.0
+dEcc                      0.0
+saOutputOrder             Time -Luminosity -Radius Temperature -LXUVStellar
