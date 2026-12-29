@@ -27,6 +27,7 @@ An adapter is not considered implemented until it has a minimal fixture-based ro
 |---|---|
 | [Host compatibility](HOST_COMPATIBILITY.md) | Codex, Claude Code and portable Agent Skills |
 | [Compatibility register](COMPATIBILITY_REGISTER.md) | Pinned upstreams, version discrepancies and integration status |
+| [VPLanet adapter](VPLANET_ADAPTER.md) | Plan 01 VPLanet v2.6.2 interface, output mapping, capability limits and local run boundary |
 | [Classification policy](DATA_CLASSIFICATION.md) | Phylogeny, inherited traits and functional/ecological annotations |
 | [Provenance and spatial metadata](PROVENANCE_AND_SPATIAL_DATA.md) | Common metadata, units, grids, epochs and field references |
 | [Local execution and artifacts](LOCAL_EXECUTION_AND_ARTIFACTS.md) | Isolated environments, local runs and artifact handling |

@@ -19,12 +19,110 @@
       "mass": {
         "status": "unknown",
         "reason": "No source data supplied in this structural fixture."
+      },
+      "radius": {
+        "status": "unknown",
+        "reason": "No author-approved stellar radius supplied."
+      },
+      "age": {
+        "status": "unknown",
+        "reason": "No author-approved stellar age supplied."
+      },
+      "luminosity": {
+        "status": "unknown",
+        "reason": "No author-approved stellar luminosity supplied."
+      },
+      "effective_temperature": {
+        "status": "unknown",
+        "reason": "No author-approved stellar effective temperature supplied."
+      },
+      "metallicity": {
+        "status": "unknown",
+        "reason": "No metallicity value or scale-specific source supplied."
+      },
+      "stellar_rotation_period": {
+        "status": "unknown",
+        "reason": "No stellar rotation-period measurement supplied."
+      },
+      "spectrum": {
+        "status": "unknown",
+        "reason": "VPLanet stellar evolution does not provide a wavelength-resolved spectrum; no external spectrum has been selected."
+      },
+      "evolution_history": {
+        "status": "unknown",
+        "reason": "No VPLanet run output exists for this fixture."
+      },
+      "activity_history": {
+        "status": "unknown",
+        "reason": "No stellar activity history or activity prescription has been approved."
       }
     }
   ],
   "orbital_solution": {
     "method": "unknown",
     "epoch_id": "sbs:epoch:unspecified",
-    "elements": []
+    "elements": [],
+    "solver": {
+      "name": "VPLanet",
+      "version": "2.6.2",
+      "commit": "2d0af33671aab6e1a8e66de7bd26584f8f5aaa44",
+      "role": "Selected stellar/orbital evolution engine; not executed in this fixture."
+    },
+    "modules": [],
+    "stability_assessment": {
+      "status": "unknown",
+      "method": "not assessed",
+      "limitations": [
+        "No author-approved system architecture or orbital inputs are available."
+      ]
+    },
+    "resonance_assessment": {
+      "status": "unknown",
+      "method": "not assessed",
+      "limitations": [
+        "No planetary orbital elements are available for resonance analysis."
+      ]
+    }
+  },
+  "time_context": {
+    "epoch_id": "sbs:epoch:unspecified",
+    "time_scale": "unknown",
+    "calendar": "unknown",
+    "time_semantics": "The system reference epoch has not been supplied by the author."
+  },
+  "radiation_environment": {
+    "status": "unknown",
+    "time_context": {
+      "epoch_id": "sbs:epoch:unspecified",
+      "time_scale": "unknown",
+      "calendar": "unknown",
+      "time_semantics": "The system reference epoch has not been supplied by the author."
+    },
+    "source_spectra": [
+      {
+        "star_id": "sbs:star:primary",
+        "representation": "unknown",
+        "spectrum": {
+          "status": "unknown",
+          "reason": "No wavelength-resolved source spectrum has been selected."
+        },
+        "bolometric_luminosity_history": {
+          "status": "unknown",
+          "reason": "No stellar evolution run has been executed."
+        },
+        "xuv_luminosity_history": {
+          "status": "unknown",
+          "reason": "No stellar evolution run has been executed."
+        },
+        "activity_history": {
+          "status": "unknown",
+          "reason": "No flare/activity prescription has been approved."
+        }
+      }
+    ],
+    "body_irradiation": [],
+    "limitations": [
+      "No planet candidates or stellar spectra have been approved; no irradiance histories are available."
+    ]
   }
 }

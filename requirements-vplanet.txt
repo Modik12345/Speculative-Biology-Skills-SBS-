@@ -1,0 +1,2 @@
+# Separate local scientific environment; do not install into env-ci.
+astropy==8.0.3

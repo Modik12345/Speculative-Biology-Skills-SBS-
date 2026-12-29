@@ -1,0 +1,10 @@
+# TEST-ONLY orbital inputs reduced from SSDistOrbDistRot/marsvpl/mars.in
+sName                     Mars
+saModules                 distorb
+dMass                     3.22683626e-07
+dSemi                     1.523366231
+dEcc                      0.09341233
+dInc                      1.85061
+dLongP                    336.04084
+dLongA                    49.57854
+saOutputOrder             Time Ecce Inc ArgP LongA Instellation
