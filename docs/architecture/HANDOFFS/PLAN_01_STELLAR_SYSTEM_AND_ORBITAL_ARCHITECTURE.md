@@ -47,12 +47,13 @@ Known limitations are material: VPLanet's `stellar` outputs do not establish a w
 |---|---|---|
 | `python3 -m unittest tests.test_vplanet_output -v` | PASS — 6 tests | Parser tests against the published documentation-reference fixture and adversarial mutations (column count, unit mismatch, time direction/sample count, path traversal). |
 | `python3 tools/vplanet_output.py validate --run-dir tests/fixtures/vplanet-output/documentation-example` | PASS | Parser accepted the documentation-reference excerpt, two body files, four rows each, and exact logged units. This is format verification only, not a VPLanet run. |
-| `python tools/validate_repo.py` | NOT RUN locally | Authoring container has only a partial workspace, not a checkout of the complete repository. |
-| `python -m unittest discover -s tests -v` | NOT RUN as a complete suite locally | Full repository workspace/schema set is not mounted in the authoring container. |
+| `python tools/validate_repo.py` | PASS — GitHub Actions CI run #18, run ID `52543803923` | `Repository validation passed.` |
+| `python -m unittest discover -s tests -v` | PASS — GitHub Actions CI run #18, run ID `52543803923` | 22 tests ran; the full contracts, Plan 00 and Plan 01 parser/contract tests passed. |
 | VPLanet build: `make legacy` | NOT RUN | No VPLanet source checkout or executable in the environment; direct checkout/download was unavailable. |
 | VPLanet smoke: `vplanet vpl.in` in `examples/vplanet/minimal-orbit-smoke/` | NOT RUN | Depends on the local pinned source build. No generated log/forward output or solver RunManifest is claimed. |
 | Astropy installation and conversion smoke | NOT RUN | Astropy is not installed in the authoring container. |
-| GitHub Actions for PR #2 | See current PR checks | Repository CI is the source of truth for full repository/schema/unit suite; any pending/failed checks must not be reported as passing. |
+| GitHub Actions CI | PASS — run #18, `52543803923` | Both repository validation and the 22-test unit/fixture suite succeeded on head `d28f16a36d854954fba79e45b4b45632d12c5bc0`. An earlier run #17 caught a regex-escaping import error; it was corrected in the head commit before this passing run. |
+| Validate result manifests | PASS — run #18, `52543803930` | Result-index validation completed successfully; there are no result manifests to validate yet. |
 
 Raw solver outputs were not created. Do not populate `runs/` with synthetic output.
 
