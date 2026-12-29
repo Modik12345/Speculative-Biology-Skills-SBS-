@@ -1,6 +1,6 @@
 # PLAN_00_ARCHITECTURE_COMPATIBILITY_AND_DATA_CONTRACTS
 
-**Статус:** план работ, не реализация  
+**Статус:** реализуется; handoff текущего этапа — PARTIAL  
 **Позиция в общей последовательности:** 00  
 **Рабочая единица:** один отдельный чат/сессия  
 **Master-plan:** [PLAN_CREATE_Speculative_Biology_Skills.md](../PLAN_CREATE_Speculative_Biology_Skills.md)
@@ -13,7 +13,7 @@
 
 **Предыдущие этапы:** Нет. Это первый подготовительный план.
 
-**Входные данные:** Старый `PLAN_specbio_worldcodex_integration.md`, новый master-plan, пустой целевой репозиторий `Modik12345/Speculative-Biology-Skills-SBS-` (ветка `main`, файл `LICENSE` уже есть), доступ к Codex/Specbio и каталогам выбранных upstream-инструментов.
+**Входные данные:** Старый `PLAN_specbio_worldcodex_integration.md` (на проверенном `main` отсутствует), новый master-plan, целевой репозиторий `Modik12345/Speculative-Biology-Skills-SBS-` (ветка `main`, MIT `LICENSE` уже есть), доступные upstream Codex/Specbio и каталоги выбранных инструментов.
 
 **Навыки:** Codex `planning-worldbuilding`, `interrogating-design`, `canon-rules`, `writing-science`, `verifying-completion`; K-Dense profiles использовать только для консультации по узким решениям. Geoscience `using-geoscience-skills` — только для маршрутизации выбранных геонаучных процедур.
 
@@ -22,7 +22,7 @@
 ### В границах этого плана
 
 1. Зафиксировать реальное состояние Codex и Specbio: default branch, SHA, ключевые файлы, доступные commands/hooks/agents и какие изменения уже присутствуют. Старые commit SHA считать только историческими.
-2. Разделить runtime skills от portable Agent Skills. Отметить, что Codex в текущем виде использует Claude Code `.claude` commands/hooks; переносимый текстовый SKILL.md не переносит автоматически оркестрацию. Определить минимальную host-adapter схему без переписывания всего Codex.
+2. Разделить runtime skills от portable Agent Skills. Проверить, что Worldbuilding Codex upstream использует Claude Code `.claude` commands/hooks, тогда как Codex использует собственные `.agents/skills` и `AGENTS.md`; переносимый текстовый SKILL.md не переносит автоматически Claude-специфичную оркестрацию. Определить минимальную host-adapter схему без переписывания всего Codex.
 3. Разделить K-Dense Scientific Agents и K-Dense Scientific Agent Skills как два разных источника. Для используемых AGENTS.md/skill файлов предусмотреть ссылку на точную версию/commit.
 4. Зафиксировать правила классификации: phylogenetic vs inherited-trait vs functional/ecological/environmental/cognitive; этот каркас должен быть доступен до начала построения биологии.
 5. Ввести общие поля provenance: source/run id, tool/version, input version, method, units, coordinate grid, epoch, resolution, uncertainty, status (canon/derived/hypothesis/unknown), author decision. Одновременно ввести временный guardrail для `designing-worlds`: не генерировать физические противоречия и не требовать парадокс на каждый биом; полная схема Generative Phenomena будет закреплена в Plan 12.
@@ -82,7 +82,7 @@ Plan 01 получает schema skeleton StellarSystem, tool compatibility regis
 5. Сначала создать минимальный smoke test и проверить интерфейс. Не выдавать план/пример из документации за тест, выполненный в проекте.
 6. Работать в GitHub stage branch и через PR. Не делать push/commit, если подключённый GitHub account не имеет write-доступа; не перезаписывать канон без явного разрешения автора.
 
-## 8. Начальный запрос для нового чата
+## 8. Результат проверки и текущий handoff (2026-12-29)\n\nПодготовительная реализация ведётся в ветке `stage/00-architecture-compatibility-and-data-contracts`; `main` не изменялся. Состояние этапа зафиксировано как `PARTIAL` в [handoff](../../architecture/HANDOFFS/PLAN_00_ARCHITECTURE_COMPATIBILITY_AND_DATA_CONTRACTS.md).\n\n- Worldbuilding Codex и Codex host-механизмы не тождественны: первый использует Claude Code `.claude` commands/hooks; у Codex есть собственные `.agents/skills` и `AGENTS.md`. См. `HOST_COMPATIBILITY.md`.\n- Ссылка master-plan на `wizzeh/skills/skills/specbio` проверена: это portable skill для Ellieworld, не универсальная библиотека или solver. Файлы `SKILL.md` и `references/constraints.md` доступны; проектные документы `phylogeny.md`, `naming-morphemes.md`, `mat-bestiary.md`, `ocean-ecology.md` в этом upstream-репозитории отсутствуют. Skill лицензирован GPL-3.0, поэтому его текст не скопирован в MIT SBS; сохранены ссылка и точные SHA.\n- Старый `PLAN_specbio_worldcodex_integration.md` отсутствует в доступном целевом `main`; Plan 09 остаётся источником намерения выполнить world-agnostic refactor, но не заменяет проверку реального исходного проекта.\n- Solver versions and commit pins, CI contract, schema registry and local-run policy are documented in architecture. Никаких scientific models не запускалось.\n\n## 9. Начальный запрос для нового чата
 
 Скопировать в отдельный чат:
 

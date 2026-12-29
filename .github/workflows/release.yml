@@ -1,0 +1,42 @@
+name: Release SBS architecture package
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Install lightweight CI dependencies
+        run: python -m pip install -r requirements-ci.txt
+      - name: Verify package sources
+        run: |
+          python tools/validate_repo.py
+          python -m unittest discover -s tests -v
+      - name: Build architecture and contracts archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          git archive --format=tar.gz --prefix="sbs-${GITHUB_REF_NAME}/" \
+            -o "dist/sbs-${GITHUB_REF_NAME}.tar.gz" HEAD \
+            README.md AGENTS.md LICENSE requirements-ci.txt schemas tools .agents \
+            docs/architecture docs/speculative-biology-skills/plans/PLAN_00_ARCHITECTURE_COMPATIBILITY_AND_DATA_CONTRACTS.md \
+            environments
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" "dist/sbs-${GITHUB_REF_NAME}.tar.gz" --verify-tag --generate-notes

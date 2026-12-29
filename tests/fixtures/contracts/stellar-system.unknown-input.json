@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "StellarSystem",
+  "epistemic_status": "unknown",
+  "provenance": {
+    "source_type": "human_input",
+    "source_id": "sbs:source:unresolved",
+    "method": "Input intentionally records that source parameters are unavailable.",
+    "author_decision": {
+      "decision_status": "pending"
+    }
+  },
+  "universe_id": "sbs:universe:fixture",
+  "system_id": "sbs:system:fixture",
+  "reference_epoch_id": "sbs:epoch:unspecified",
+  "stars": [
+    {
+      "star_id": "sbs:star:primary",
+      "mass": {
+        "status": "unknown",
+        "reason": "No source data supplied in this structural fixture."
+      }
+    }
+  ],
+  "orbital_solution": {
+    "method": "unknown",
+    "epoch_id": "sbs:epoch:unspecified",
+    "elements": []
+  }
+}
