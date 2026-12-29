@@ -2,8 +2,8 @@
 
 **Status: PARTIAL**  
 **Date:** 2026-12-29  
-**Source branch:** main  
-**Source SHA:** c003c0469577af36d0eda10dc9ae7d8362f1c8b6  
+**Base branch:** main  
+**Base SHA:** c003c0469577af36d0eda10dc9ae7d8362f1c8b6  
 **Result branch:** stage/00-architecture-compatibility-and-data-contracts  
 **Pull request:** https://github.com/Modik12345/Speculative-Biology-Skills-SBS-/pull/1 (draft)  
 **Scope:** architecture, host compatibility, metadata and schemas only. No scientific calculation or next-stage modelling.
@@ -25,6 +25,7 @@
 ## Additional Specbio source
 
 - `wizzeh/skills@c22571cddec23943a31f88e24ce0b7e0be3dd7c2`; Specbio SKILL.md blob `7e2b13743764adf18a10fa47e850f31097a71a05`; constraints blob `cb3072f9449f7684825315a9fae07e176cbc474a`; upstream root license GPL-3.0.
+- Historical SBS integration plan recovered from the author's Library and added unchanged to this branch at `docs/speculative-biology-skills/reference/PLAN_specbio_worldcodex_integration.md`.
 
 ## Confirmed upstream revisions
 
@@ -36,7 +37,7 @@
 - BurnMan v3.2: 5373809ad63b40ea76265a633872fbeb75cc3c37.
 - ASPECT v3.1.0: 0d97d2d3311154ca3f01d801b18f3945dc8b8bad.
 - Landlab v2.12.0: 1cc25c777dc73c1fe83645f1f1c6356f82ff56d6.
-- ExoPlaSim current source: 348d4795d04759e2c1acc3624263aec339faf6a5; source metadata says 3.4.2 while latest release tag checked is v3.4.1.
+- ExoPlaSim: PyPI latest 3.4.2 (2025-01-02); official docs identify 3.4.2; inspected GitHub release tag v3.4.1; inspected source commit 348d4795d04759e2c1acc3624263aec339faf6a5 declares 3.4.2 in pyproject metadata. These channels are recorded separately; exact install artifact/commit must be pinned.
 - Discopt Speciation current main: 3a28368b0a0096e00304705b299b936cade770f9; release v0.2.0.
 
 ## Verification
@@ -51,14 +52,14 @@
 | Solver smoke tests | NOT RUN | Explicitly outside Plan 00; no scientific models executed. |
 | Codex/Claude live host invocation | NOT RUN | Host mapping is source-inspection/design only; no live runtime test was claimed. |
 
-## Unresolved / why PARTIAL
+## Resolved findings and remaining limits
 
-1. The master-plan says the prior `PLAN_specbio_worldcodex_integration.md` was retained, but the file is absent from the checked target `main`. Search of indexed code in both connected accounts found only the references in the master-plan and Plan 00; no retrievable source copy was identified.
-2. The linked Specbio skill repository is identified, but the authoritative Ellieworld project repository containing the world/biology documents and any executable project integration remains unidentified. A similarly named repository (`AzoeDesarrollos/SpecBio`) was inspected and excluded as unrelated. Its API and data model must not be inferred from this proposed SBS boundary.
-3. ExoPlaSim source metadata and latest published release tag differ (3.4.2 versus v3.4.1); the actual stage run must pin the selected immutable source.
-4. Per-grid Landlab component support, especially any icosphere workflow, remains untested.
+1. **Historical integration plan:** recovered from the author's saved project materials and committed unchanged to this branch at `docs/speculative-biology-skills/reference/PLAN_specbio_worldcodex_integration.md`. It was not present on the initial target `main` because it had not been copied there; no external source repository is needed for this document.
+2. **Ellieworld provenance:** the public upstream skill `wizzeh/skills` is confirmed as an Ellieworld-specific Agent Skill. Its referenced phylogeny, naming, bestiary and full world/ecology documents are not included in the inspected public repository. No authoritative public Ellieworld project repository has been identified. This remains a scoped unknown for a complete Plan 09–10 fixture; it does not block Plan 00 architecture.
+3. **ExoPlaSim versions:** PyPI 3.4.2 is the latest published package and the official docs are labelled 3.4.2. The inspected GitHub release tag v3.4.1 and source commit metadata are different channels, not a contradiction in the published package. No ExoPlaSim run was performed; Plan 05 must pin an exact source distribution or immutable commit.
+4. **Landlab grid evidence:** official documentation demonstrates `FlowAccumulator` with `DepressionFinderAndRouter` on `IcosphereGlobalGrid`. This is limited evidence only. Erosion, hillslope diffusion, sediment transport/deposition and coastline components have not been tested on the SBS target grid; Plan 06 owns those component-level smoke tests, scaling checks and water/sediment budgets.
 
-These issues do not block Plan 01: the stellar-system input contract and environment policy can be used without choosing a Specbio implementation. They do block declaring the complete downstream integration chain verified.
+**Why status remains PARTIAL:** Plan 00 has not performed live Codex/Claude host invocation tests or tag-based release packaging. These items remain `NOT RUN`; no live host parity or release workflow success is claimed. They are separate from the corrected provenance/version/grid findings. The Plan 00 architectural baseline is usable by Plan 01.
 
 ## Plan 01 entry package
 
