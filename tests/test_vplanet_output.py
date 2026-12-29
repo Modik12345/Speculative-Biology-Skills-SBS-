@@ -6,13 +6,21 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.vplanet_output import VPLanetOutputError, validate_run
+from tools.vplanet_output import VPLanetOutputError, parse_log_output_orders, validate_run
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "tests" / "fixtures" / "vplanet-output" / "documentation-example"
 
 
 class VPLanetOutputAdapterTests(unittest.TestCase):
+
+    def test_dimensionless_output_column_preserves_empty_unit(self) -> None:
+        log_text = (
+            "----- BODY: Earth -----\\n"
+            "Output Order: Time[year] Eccentricity[] Inc[deg]\\n"
+        )
+        columns = parse_log_output_orders(log_text)["Earth"]
+        self.assertEqual(columns[1], {"name": "Eccentricity", "unit": ""})
     def test_documented_headerless_output_fixture_validates(self) -> None:
         result = validate_run(FIXTURE)
         self.assertEqual(result["validation_status"], "passed")
