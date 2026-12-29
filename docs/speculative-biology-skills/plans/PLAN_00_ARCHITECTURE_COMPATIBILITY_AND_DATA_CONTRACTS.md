@@ -1,6 +1,6 @@
 # PLAN_00_ARCHITECTURE_COMPATIBILITY_AND_DATA_CONTRACTS
 
-**Статус:** реализуется; handoff текущего этапа — PARTIAL  
+**Статус:** DONE в stage branch / Draft PR #1; ещё не включён в main  
 **Позиция в общей последовательности:** 00  
 **Рабочая единица:** один отдельный чат/сессия  
 **Master-plan:** [PLAN_CREATE_Speculative_Biology_Skills.md](../PLAN_CREATE_Speculative_Biology_Skills.md)
@@ -94,15 +94,15 @@ Plan 01 получает schema skeleton StellarSystem, tool compatibility regis
 
 ## 8. Результат проверки и текущий handoff (2026-12-29)
 
-Подготовительная реализация ведётся в ветке `stage/00-architecture-compatibility-and-data-contracts`; `main` не изменялся. Состояние этапа зафиксировано как `PARTIAL` в [handoff](../../architecture/HANDOFFS/PLAN_00_ARCHITECTURE_COMPATIBILITY_AND_DATA_CONTRACTS.md).
+Реализация архитектурного этапа завершена в ветке `stage/00-architecture-compatibility-and-data-contracts`; PR #1 остаётся Draft и не смержен, `main` не изменялся. Критерии Plan 00 выполнены; статус `DONE` зафиксирован в [handoff](../../architecture/HANDOFFS/PLAN_00_ARCHITECTURE_COMPATIBILITY_AND_DATA_CONTRACTS.md).
 
 - Worldbuilding Codex и Codex host-механизмы не тождественны: первый использует Claude Code `.claude` commands/hooks; у Codex есть собственные `.agents/skills` и `AGENTS.md`. См. `HOST_COMPATIBILITY.md`.
 - Ellieworld — исходный мир, для которого написан upstream Specbio, а не отдельный solver или software dependency. Полные исходные документы мира, филогении и bestiary отсутствуют в проверенном публичном дереве upstream; это downstream input для Plans 09–10, а не blocker архитектурного Plan 00. Для них запрещено выдумывать отсутствующий canon.
 - Ссылка master-plan на `wizzeh/skills/skills/specbio` проверена: это portable skill для Ellieworld, не универсальная библиотека или solver. Файлы `SKILL.md` и `references/constraints.md` доступны; проектные документы `phylogeny.md`, `naming-morphemes.md`, `mat-bestiary.md`, `ocean-ecology.md` в этом upstream-репозитории отсутствуют. Skill лицензирован GPL-3.0, поэтому его текст не скопирован в MIT SBS; сохранены ссылка и точные SHA.
 - Исторический `PLAN_specbio_worldcodex_integration.md` восстановлен из сохранённых материалов автора и добавлен в этот stage branch по пути `docs/speculative-biology-skills/reference/PLAN_specbio_worldcodex_integration.md`; документ сохранён как исторический, с приоритетом новых планов при расхождении.
 - Solver versions and commit pins, CI contract, schema registry and local-run policy are documented in architecture. Никаких scientific models не запускалось.
-- GitHub Actions для PR завершились успешно: `CI` выполнил `tools/validate_repo.py` и 12 unit/fixture tests (`Ran 12 tests in 0.445s — OK`); `Validate result manifests` завершился с `PASS`, 0 manifests checked и 0 errors. Последние проверенные запуски: CI #5 (52479053975) и Validate result manifests #5 (52479053904).
-- Эти проверки подтверждают структуру/контракты и валидатор пустого индекса; они не являются запуском научных solver-моделей или проверкой runtime-интеграции Codex/Claude.
+- GitHub Actions на обновлённом PR head `f459811cebb201645090caed04f719fd33f882fc` завершились успешно: CI run #12 выполнил `tools/validate_repo.py` и 12 unit/fixture tests (`Ran 12 tests in 0.516s — OK`); Validate result manifests run #12 завершился с `PASS`, 0 manifests checked и 0 errors. Run IDs: CI `52482139352`, Validate result manifests `52482139214`.
+- Эти проверки подтверждают структуру/контракты и валидатор пустого индекса; они не являются запуском научных solver-моделей или проверкой runtime-интеграции Codex/Claude. Такие проверки остаются `NOT RUN` и не входят в критерии завершения архитектурного Plan 00: все ещё не реализованные solver adapters явно размечены как designed/unverified, а tag-triggered release не запускался, поскольку релиз не создавался.
 
 ## 9. Начальный запрос для нового чата
 
