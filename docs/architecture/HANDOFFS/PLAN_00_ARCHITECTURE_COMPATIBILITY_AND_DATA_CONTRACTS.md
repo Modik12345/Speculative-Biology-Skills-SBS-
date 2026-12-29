@@ -53,8 +53,8 @@
 
 ## Unresolved / why PARTIAL
 
-1. The prior PLAN_specbio_worldcodex_integration.md is named in the master plan but absent from the checked target tree; no retrievable copy was identified.
-2. The linked Specbio skill repository is identified, but the authoritative Ellieworld project repository containing the world/biology documents and any executable project integration remains unidentified. Its API and data model must not be inferred from this proposed SBS boundary.
+1. The master-plan says the prior `PLAN_specbio_worldcodex_integration.md` was retained, but the file is absent from the checked target `main`. Search of indexed code in both connected accounts found only the references in the master-plan and Plan 00; no retrievable source copy was identified.
+2. The linked Specbio skill repository is identified, but the authoritative Ellieworld project repository containing the world/biology documents and any executable project integration remains unidentified. A similarly named repository (`AzoeDesarrollos/SpecBio`) was inspected and excluded as unrelated. Its API and data model must not be inferred from this proposed SBS boundary.
 3. ExoPlaSim source metadata and latest published release tag differ (3.4.2 versus v3.4.1); the actual stage run must pin the selected immutable source.
 4. Per-grid Landlab component support, especially any icosphere workflow, remains untested.
 
