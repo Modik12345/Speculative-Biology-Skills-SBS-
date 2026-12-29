@@ -1,0 +1,2235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Modik12345/Speculative-Biology-Skills-SBS-/main/schemas/v1/registry.schema.json",
+  "title": "Speculative Biology Skills — contract registry v1",
+  "description": "Canonical SBS inter-stage data contracts. Structural validation does not establish physical correctness or adapter compatibility.",
+  "$defs": {
+    "Identifier": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "Uncertainty": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "standard_deviation",
+            "standard_error",
+            "confidence_interval",
+            "credible_interval",
+            "upper_limit",
+            "lower_limit",
+            "qualitative",
+            "unknown"
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        },
+        "confidence_level": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "distribution": {
+          "type": "string"
+        },
+        "covariance_ref": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ]
+    },
+    "Quantity": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uncertainty": {
+          "$ref": "#/$defs/Uncertainty"
+        },
+        "method": {
+          "type": "string"
+        },
+        "reference_state": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ]
+    },
+    "UnknownValue": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "unknown"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "Measurement": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Quantity"
+        },
+        {
+          "$ref": "#/$defs/UnknownValue"
+        }
+      ]
+    },
+    "FieldReference": {
+      "type": "object",
+      "properties": {
+        "field_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "variable": {
+          "type": "string",
+          "minLength": 1
+        },
+        "storage_format": {
+          "enum": [
+            "netcdf",
+            "zarr",
+            "geotiff",
+            "cog",
+            "gpkg",
+            "geojson",
+            "vtk",
+            "xdmf",
+            "hdf5",
+            "json",
+            "yaml",
+            "ascii",
+            "csv",
+            "sra",
+            "parquet",
+            "other"
+          ]
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "units": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "grid_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "checksum_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "null_value": {
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "mask_semantics": {
+          "type": "string"
+        },
+        "time_axis": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "field_id",
+        "variable",
+        "storage_format",
+        "uri",
+        "units",
+        "dimensions"
+      ]
+    },
+    "SpatialContext": {
+      "type": "object",
+      "properties": {
+        "body_fixed_frame_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "grid_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "grid_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coordinate_system": {
+          "type": "object",
+          "properties": {
+            "frame": {
+              "type": "string",
+              "minLength": 1
+            },
+            "axes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "coordinate_units": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "crs": {
+              "type": "string"
+            },
+            "longitude_convention": {
+              "type": "string"
+            },
+            "orientation": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "frame",
+            "axes",
+            "coordinate_units"
+          ]
+        },
+        "resolution": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "extent": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "null_semantics": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mask_semantics": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transformation_history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [
+        "body_fixed_frame_id",
+        "grid_id",
+        "grid_version",
+        "coordinate_system",
+        "null_semantics",
+        "mask_semantics"
+      ]
+    },
+    "TimeContext": {
+      "type": "object",
+      "properties": {
+        "epoch_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "time_scale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calendar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time_units": {
+          "type": "string"
+        },
+        "start": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "end": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "sample_interval": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "reference_origin": {
+          "type": "string"
+        },
+        "time_semantics": {
+          "type": "string"
+        },
+        "averaging_interval": {
+          "$ref": "#/$defs/Quantity"
+        }
+      },
+      "required": [
+        "epoch_id",
+        "time_scale",
+        "calendar"
+      ]
+    },
+    "AuthorDecision": {
+      "type": "object",
+      "properties": {
+        "decision_status": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected",
+            "not_required",
+            "unknown"
+          ]
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "decision_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision_status"
+      ]
+    },
+    "Provenance": {
+      "type": "object",
+      "properties": {
+        "source_type": {
+          "enum": [
+            "human_input",
+            "solver_output",
+            "file_import",
+            "derived",
+            "expert_review",
+            "fixture",
+            "other"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "source_uri": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tool": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string"
+            },
+            "build": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "version"
+          ]
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "author_decision": {
+          "type": "object",
+          "properties": {
+            "decision_status": {
+              "enum": [
+                "pending",
+                "approved",
+                "rejected",
+                "not_required",
+                "unknown"
+              ]
+            },
+            "reviewer": {
+              "type": "string"
+            },
+            "decision_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "notes": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision_status"
+          ]
+        }
+      },
+      "required": [
+        "source_type",
+        "source_id",
+        "method",
+        "author_decision"
+      ]
+    },
+    "Validation": {
+      "type": "object",
+      "properties": {
+        "validation_status": {
+          "enum": [
+            "not_run",
+            "passed",
+            "failed",
+            "blocked",
+            "not_applicable"
+          ]
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "validator": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "passed",
+                  "failed",
+                  "not_run",
+                  "blocked"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "status"
+            ]
+          }
+        }
+      },
+      "required": [
+        "validation_status"
+      ]
+    },
+    "ToolReference": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string"
+        },
+        "build": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ]
+    },
+    "ArtifactReference": {
+      "type": "object",
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "role": {
+          "type": "string"
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "type": "string"
+        },
+        "checksum_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "units": {
+          "type": "string"
+        },
+        "grid_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "time_coverage": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "uri",
+        "format"
+      ]
+    },
+    "Record": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "record_type": {
+          "type": "string"
+        },
+        "epistemic_status": {
+          "enum": [
+            "canon",
+            "derived",
+            "hypothesis",
+            "unknown"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "validation": {
+          "$ref": "#/$defs/Validation"
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "epistemic_status",
+        "provenance"
+      ]
+    },
+    "Star": {
+      "type": "object",
+      "properties": {
+        "star_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "spectral_type": {
+          "type": "string"
+        },
+        "mass": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "radius": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "age": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "luminosity": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "effective_temperature": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "spectrum": {
+          "$ref": "#/$defs/FieldReference"
+        },
+        "activity": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "evolution": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [
+        "star_id"
+      ]
+    },
+    "OrbitalElement": {
+      "type": "object",
+      "properties": {
+        "body_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "central_body_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "semi_major_axis": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "eccentricity": {
+          "type": "number",
+          "minimum": 0
+        },
+        "inclination": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "longitude_ascending_node": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "argument_periapsis": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "mean_anomaly": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "period": {
+          "$ref": "#/$defs/Measurement"
+        },
+        "epoch_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "reference_frame": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "body_id",
+        "semi_major_axis",
+        "eccentricity"
+      ]
+    },
+    "StellarSystem": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "StellarSystem"
+            },
+            "universe_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "system_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "reference_epoch_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "stars": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Star"
+              },
+              "minItems": 1
+            },
+            "bodies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "body_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                  },
+                  "body_type": {
+                    "enum": [
+                      "planet",
+                      "moon",
+                      "dwarf_planet",
+                      "asteroid",
+                      "other"
+                    ]
+                  },
+                  "display_name": {
+                    "type": "string"
+                  },
+                  "mass": {
+                    "$ref": "#/$defs/Measurement"
+                  },
+                  "radius": {
+                    "$ref": "#/$defs/Measurement"
+                  }
+                },
+                "required": [
+                  "body_id",
+                  "body_type"
+                ]
+              }
+            },
+            "orbital_solution": {
+              "type": "object",
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "epoch_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                },
+                "reference_frame": {
+                  "type": "string"
+                },
+                "elements": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/OrbitalElement"
+                  }
+                },
+                "covariance": {
+                  "$ref": "#/$defs/FieldReference"
+                }
+              },
+              "required": [
+                "method",
+                "epoch_id",
+                "elements"
+              ]
+            },
+            "radiation_environment": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "stellar_evolution_model": {
+              "$ref": "#/$defs/ToolReference"
+            }
+          },
+          "required": [
+            "record_type",
+            "universe_id",
+            "system_id",
+            "reference_epoch_id",
+            "stars",
+            "orbital_solution"
+          ]
+        }
+      ]
+    },
+    "PlanetaryBaseline": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "PlanetaryBaseline"
+            },
+            "universe_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "system_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "planet_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "reference_epoch_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "mass": {
+              "$ref": "#/$defs/Measurement"
+            },
+            "mean_radius": {
+              "$ref": "#/$defs/Measurement"
+            },
+            "mean_density": {
+              "$ref": "#/$defs/Measurement"
+            },
+            "surface_gravity": {
+              "$ref": "#/$defs/Measurement"
+            },
+            "spin_state": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "orbit": {
+              "$ref": "#/$defs/OrbitalElement"
+            },
+            "atmosphere_inventory": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "species": {
+                    "type": "string"
+                  },
+                  "abundance": {
+                    "$ref": "#/$defs/Measurement"
+                  },
+                  "basis": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "species",
+                  "abundance"
+                ]
+              }
+            },
+            "volatile_inventory": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "heat_budget": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "tidal_state": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "record_type",
+            "universe_id",
+            "system_id",
+            "planet_id",
+            "reference_epoch_id",
+            "mass",
+            "mean_radius",
+            "orbit"
+          ]
+        }
+      ]
+    },
+    "PlanetInteriorOutput": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "PlanetInteriorOutput"
+            },
+            "planet_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "interior_model_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "solver": {
+              "$ref": "#/$defs/ToolReference"
+            },
+            "equation_of_state": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "database": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "layers": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "layer_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "depth_top": {
+                    "$ref": "#/$defs/Measurement"
+                  },
+                  "depth_bottom": {
+                    "$ref": "#/$defs/Measurement"
+                  },
+                  "composition": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "phase_assemblage": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "density": {
+                    "$ref": "#/$defs/FieldReference"
+                  },
+                  "temperature": {
+                    "$ref": "#/$defs/FieldReference"
+                  },
+                  "pressure": {
+                    "$ref": "#/$defs/FieldReference"
+                  }
+                },
+                "required": [
+                  "layer_id",
+                  "depth_top",
+                  "depth_bottom"
+                ]
+              }
+            },
+            "radial_profiles": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FieldReference"
+              },
+              "minItems": 1
+            },
+            "global_constraints": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "epoch_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            }
+          },
+          "required": [
+            "record_type",
+            "planet_id",
+            "interior_model_id",
+            "equation_of_state",
+            "layers",
+            "radial_profiles",
+            "epoch_id"
+          ]
+        }
+      ]
+    },
+    "GeodynamicOutput": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "GeodynamicOutput"
+            },
+            "planet_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "run_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "solver": {
+              "$ref": "#/$defs/ToolReference"
+            },
+            "model_configuration": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "initial_conditions": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "boundary_conditions": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "spatial_context": {
+              "$ref": "#/$defs/SpatialContext"
+            },
+            "time_context": {
+              "$ref": "#/$defs/TimeContext"
+            },
+            "fields": {
+              "type": "object",
+              "properties": {
+                "temperature": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "velocity": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "composition": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "dynamic_topography": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "geoid": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "heat_flux": {
+                  "$ref": "#/$defs/FieldReference"
+                }
+              },
+              "additionalProperties": true
+            },
+            "time_steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "solver_diagnostics": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "record_type",
+            "planet_id",
+            "run_id",
+            "solver",
+            "spatial_context",
+            "time_context",
+            "fields"
+          ]
+        }
+      ]
+    },
+    "InitialSurfaceMap": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "InitialSurfaceMap"
+            },
+            "planet_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "surface_version": {
+              "type": "string"
+            },
+            "epoch_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "spatial_context": {
+              "$ref": "#/$defs/SpatialContext"
+            },
+            "fields": {
+              "type": "object",
+              "properties": {
+                "elevation": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "bathymetry": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "land_mask": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "lithology": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "crustal_age": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "coastline": {
+                  "$ref": "#/$defs/FieldReference"
+                }
+              },
+              "additionalProperties": true
+            },
+            "crust_model": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "ocean_representation": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "record_type",
+            "planet_id",
+            "surface_version",
+            "epoch_id",
+            "spatial_context",
+            "fields"
+          ],
+          "anyOf": [
+            {
+              "properties": {
+                "fields": {
+                  "required": [
+                    "elevation"
+                  ]
+                }
+              }
+            },
+            {
+              "properties": {
+                "fields": {
+                  "required": [
+                    "bathymetry"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "WorldClimateOutput": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "WorldClimateOutput"
+            },
+            "planet_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "run_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "model": {
+              "$ref": "#/$defs/ToolReference"
+            },
+            "spatial_context": {
+              "$ref": "#/$defs/SpatialContext"
+            },
+            "time_context": {
+              "$ref": "#/$defs/TimeContext"
+            },
+            "forcing_assumptions": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "ocean_representation": {
+              "type": "string"
+            },
+            "fields": {
+              "type": "object",
+              "properties": {
+                "surface_temperature": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "pressure": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "precipitation": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "humidity": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "winds": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "radiation": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "evaporation": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "ice": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "surface_fluxes": {
+                  "$ref": "#/$defs/FieldReference"
+                }
+              },
+              "additionalProperties": true
+            },
+            "climatology_statistics": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "record_type",
+            "planet_id",
+            "run_id",
+            "model",
+            "spatial_context",
+            "time_context",
+            "fields"
+          ],
+          "allOf": [
+            {
+              "properties": {
+                "fields": {
+                  "required": [
+                    "surface_temperature",
+                    "pressure",
+                    "precipitation"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "WorldHydrologyOutput": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "WorldHydrologyOutput"
+            },
+            "planet_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "run_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "model": {
+              "$ref": "#/$defs/ToolReference"
+            },
+            "spatial_context": {
+              "$ref": "#/$defs/SpatialContext"
+            },
+            "time_context": {
+              "$ref": "#/$defs/TimeContext"
+            },
+            "fields": {
+              "type": "object",
+              "properties": {
+                "flow_direction": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "flow_accumulation": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "river_network": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "lake_mask": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "groundwater": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "sediment_flux": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "erosion": {
+                  "$ref": "#/$defs/FieldReference"
+                }
+              },
+              "additionalProperties": true
+            },
+            "catchments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "water_budgets": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "sea_connections": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "sediment_model": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "record_type",
+            "planet_id",
+            "run_id",
+            "model",
+            "spatial_context",
+            "time_context",
+            "fields"
+          ],
+          "allOf": [
+            {
+              "properties": {
+                "fields": {
+                  "required": [
+                    "flow_direction",
+                    "flow_accumulation"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "WorldGeochemistryOutput": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "WorldGeochemistryOutput"
+            },
+            "planet_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "run_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "model": {
+              "$ref": "#/$defs/ToolReference"
+            },
+            "spatial_context": {
+              "$ref": "#/$defs/SpatialContext"
+            },
+            "time_context": {
+              "$ref": "#/$defs/TimeContext"
+            },
+            "chemical_system": {
+              "type": "object",
+              "properties": {
+                "database": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "source_uri": {
+                      "type": "string"
+                    },
+                    "license_notice": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                },
+                "activity_model": {
+                  "type": "string"
+                },
+                "equilibrium_scope": {
+                  "enum": [
+                    "aqueous",
+                    "mineral",
+                    "gas",
+                    "surface_complexation",
+                    "mixed",
+                    "other"
+                  ]
+                },
+                "phases": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "reactions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "pressure_model": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "database",
+                "equilibrium_scope"
+              ]
+            },
+            "fields": {
+              "type": "object",
+              "properties": {
+                "species_concentration": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "activity": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "pH": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "redox": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "salinity": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "ionic_strength": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "saturation_index": {
+                  "$ref": "#/$defs/FieldReference"
+                },
+                "mineral_phases": {
+                  "$ref": "#/$defs/FieldReference"
+                }
+              },
+              "additionalProperties": true
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "mass_balance": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "record_type",
+            "planet_id",
+            "run_id",
+            "model",
+            "chemical_system",
+            "fields"
+          ]
+        }
+      ]
+    },
+    "WorldBiogeographyInput": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "WorldBiogeographyInput"
+            },
+            "universe_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "planet_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "spatial_context": {
+              "$ref": "#/$defs/SpatialContext"
+            },
+            "time_context": {
+              "$ref": "#/$defs/TimeContext"
+            },
+            "biomes": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "biome_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "geometry": {
+                    "$ref": "#/$defs/FieldReference"
+                  },
+                  "environmental_envelopes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "variable": {
+                          "type": "string"
+                        },
+                        "units": {
+                          "type": "string"
+                        },
+                        "minimum": {
+                          "$ref": "#/$defs/Measurement"
+                        },
+                        "maximum": {
+                          "$ref": "#/$defs/Measurement"
+                        },
+                        "optimal": {
+                          "$ref": "#/$defs/Measurement"
+                        },
+                        "source_field_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                        }
+                      },
+                      "required": [
+                        "variable",
+                        "units"
+                      ]
+                    }
+                  },
+                  "substrate": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "barriers": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "corridors": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "confidence": {
+                    "$ref": "#/$defs/Uncertainty"
+                  },
+                  "status": {
+                    "enum": [
+                      "canon",
+                      "derived",
+                      "hypothesis",
+                      "unknown"
+                    ]
+                  }
+                },
+                "required": [
+                  "biome_id",
+                  "geometry",
+                  "environmental_envelopes"
+                ]
+              }
+            },
+            "source_fields": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FieldReference"
+              }
+            },
+            "connectivity_model": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "record_type",
+            "universe_id",
+            "planet_id",
+            "spatial_context",
+            "time_context",
+            "biomes"
+          ]
+        }
+      ]
+    },
+    "WorldBiologyOutput": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "WorldBiologyOutput"
+            },
+            "universe_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "planet_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "spatial_context": {
+              "$ref": "#/$defs/SpatialContext"
+            },
+            "time_context": {
+              "$ref": "#/$defs/TimeContext"
+            },
+            "lineages": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "lineage_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                  },
+                  "parent_lineage_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                    }
+                  },
+                  "phylogeny_ref": {
+                    "$ref": "#/$defs/FieldReference"
+                  },
+                  "inference_method": {
+                    "type": "string"
+                  },
+                  "relationship_confidence": {
+                    "$ref": "#/$defs/Uncertainty"
+                  },
+                  "epistemic_status": {
+                    "enum": [
+                      "canon",
+                      "derived",
+                      "hypothesis",
+                      "unknown"
+                    ]
+                  }
+                },
+                "required": [
+                  "lineage_id",
+                  "parent_lineage_ids"
+                ]
+              }
+            },
+            "organisms": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "organism_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                  },
+                  "lineage_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                  },
+                  "life_stage": {
+                    "type": "string"
+                  },
+                  "trait_annotations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "trait_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                        },
+                        "observation": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "inheritance_mode": {
+                          "enum": [
+                            "vertical",
+                            "horizontal",
+                            "maternal",
+                            "symbiotic",
+                            "epigenetic",
+                            "developmental",
+                            "environmentally_induced",
+                            "unknown"
+                          ]
+                        },
+                        "evidence_ref": {
+                          "$ref": "#/$defs/FieldReference"
+                        }
+                      },
+                      "required": [
+                        "trait_id",
+                        "inheritance_mode"
+                      ]
+                    }
+                  },
+                  "functional_annotations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "role": {
+                          "type": "string"
+                        },
+                        "context": {
+                          "type": "string"
+                        },
+                        "evidence_ref": {
+                          "$ref": "#/$defs/FieldReference"
+                        }
+                      },
+                      "required": [
+                        "role",
+                        "context"
+                      ]
+                    }
+                  },
+                  "ecological_relations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "environmental_tolerances": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "spatial_distribution": {
+                    "$ref": "#/$defs/FieldReference"
+                  },
+                  "population": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "cognitive_annotations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                },
+                "required": [
+                  "organism_id",
+                  "lineage_id",
+                  "trait_annotations",
+                  "functional_annotations"
+                ]
+              }
+            },
+            "ecological_networks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FieldReference"
+              }
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "record_type",
+            "universe_id",
+            "planet_id",
+            "lineages",
+            "organisms"
+          ]
+        }
+      ]
+    },
+    "GenerativePhenomenon": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "GenerativePhenomenon"
+            },
+            "phenomenon_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "effect": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conditions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "minItems": 1
+            },
+            "observation_status": {
+              "enum": [
+                "unobserved",
+                "observed",
+                "inferred",
+                "simulated",
+                "unknown"
+              ]
+            },
+            "mechanism_status": {
+              "enum": [
+                "unknown",
+                "hypothesized",
+                "modelled",
+                "observed",
+                "validated"
+              ]
+            },
+            "biome_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+              }
+            },
+            "rarity": {
+              "type": "string"
+            },
+            "timescale": {
+              "$ref": "#/$defs/Quantity"
+            },
+            "discriminating_tests": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "constraints": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "notes": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "record_type",
+            "phenomenon_id",
+            "effect",
+            "conditions",
+            "observation_status",
+            "mechanism_status"
+          ]
+        }
+      ]
+    },
+    "RunManifest": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "RunManifest"
+            },
+            "run_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "stage_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "universe_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "system_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "planet_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "source_revision": {
+              "type": "object",
+              "properties": {
+                "repository": {
+                  "type": "string"
+                },
+                "commit": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{40}$"
+                },
+                "branch": {
+                  "type": "string"
+                },
+                "worktree_clean": {
+                  "type": "boolean"
+                },
+                "dirty_paths": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "commit",
+                "worktree_clean"
+              ]
+            },
+            "command": {
+              "type": "object",
+              "properties": {
+                "executable": {
+                  "type": "string"
+                },
+                "argv": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "working_directory": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "executable",
+                "argv"
+              ]
+            },
+            "toolchain": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ToolReference"
+              },
+              "minItems": 1
+            },
+            "environment": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "lock_uri": {
+                  "type": "string"
+                },
+                "lock_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{64}$"
+                },
+                "os": {
+                  "type": "string"
+                },
+                "python_version": {
+                  "type": "string"
+                },
+                "cpu": {
+                  "type": "string"
+                },
+                "ram_bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "name",
+                "os"
+              ]
+            },
+            "inputs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ArtifactReference"
+              }
+            },
+            "outputs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ArtifactReference"
+              }
+            },
+            "spatial_context": {
+              "$ref": "#/$defs/SpatialContext"
+            },
+            "time_context": {
+              "$ref": "#/$defs/TimeContext"
+            },
+            "started_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "finished_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "runtime_seconds": {
+              "type": "number",
+              "minimum": 0
+            },
+            "exit_code": {
+              "type": "integer"
+            },
+            "run_status": {
+              "enum": [
+                "planned",
+                "running",
+                "completed",
+                "failed",
+                "cancelled",
+                "partial"
+              ]
+            },
+            "validation_outcomes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Validation"
+              }
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "seed": {
+              "type": [
+                "integer",
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "record_type",
+            "run_id",
+            "stage_id",
+            "source_revision",
+            "command",
+            "toolchain",
+            "environment",
+            "inputs",
+            "outputs",
+            "run_status"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "run_status": {
+                    "enum": [
+                      "running",
+                      "completed",
+                      "failed",
+                      "cancelled",
+                      "partial"
+                    ]
+                  }
+                },
+                "required": [
+                  "run_status"
+                ]
+              },
+              "then": {
+                "required": [
+                  "started_at"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "run_status": {
+                    "const": "completed"
+                  }
+                },
+                "required": [
+                  "run_status"
+                ]
+              },
+              "then": {
+                "required": [
+                  "finished_at",
+                  "exit_code"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

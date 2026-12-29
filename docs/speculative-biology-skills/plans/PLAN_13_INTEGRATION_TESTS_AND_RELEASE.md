@@ -25,7 +25,7 @@
 2. Validate every data contract with JSON/YAML schema and minimal fixtures; validate units, grids, epochs, provenance and status enums.
 3. Run staged tests for each solver interface: VPLanet output parsing; BurnMan profile generation; BurnMan-to-ASPECT ASCII import; ASPECT-to-surface adapter; terrain/landmask conversion; ExoPlaSim topomap/landmap import; Landlab component/grid compatibility; Discopt speciation validation; biome registry; Specbio input validation. Full numerical jobs execute locally and are referenced by run manifests.
 4. Run an end-to-end small test system from star to one planet, a minimal map, climate/hydrology/geochemistry subset, one biome, one lineage and a small set of organisms. Full high-resolution simulations are run locally when needed for the chosen world; GitHub Actions does not run them.
-5. Run existing Ellieworld data as a fixture to confirm no legacy constraints/phylogeny are lost. Compare before/after structured fields and prose references.
+5. Run existing Ellieworld data as a fixture to confirm no legacy constraints/phylogeny are lost. Compare before/after structured fields and prose references. **Evidence gate:** the public upstream Specbio skill does not contain its referenced phylogeny, naming lexicon, bestiary or full world/ecology documents. Use a full legacy regression only if the author supplies the canonical source or an approved export; until then, run only the explicitly documented partial constraints fixture and do not claim that legacy biology/phylogeny has been regression-tested.
 6. Run a second world profile with significantly different gravity, star spectrum, rotation or solvent/atmosphere (as appropriate) to test absence of hard-coded Ellieworld or Earth defaults.
 7. Check multi-star branch if used: fail closed or mark unsupported where current ExoPlaSim version cannot represent the forcing; never use a future feature as successful test.
 8. Run spatial audit for grid seams, projection, surface/land fraction, topography units, hydrology closures, biome overlays and temporal consistency.
@@ -48,7 +48,7 @@ Integration test report; reproducible fixture set; final tool/environment compat
 
 ## 4. Критерии завершения
 
-One small end-to-end workflow is reproducible; Ellieworld fixture and second-world test both pass at defined scope; all local heavy runs have attached run manifests and checksums; any unrun task is honestly labeled; unsupported integrations are clearly documented.
+One small end-to-end workflow is reproducible; the documented Ellieworld fixture passes at its declared evidence scope (full legacy biology regression only when canonical source is available) and a second-world test passes; all local heavy runs have attached run manifests and checksums; any unrun task is honestly labeled; unsupported integrations are clearly documented.
 
 ## 5. Риски и контроль
 
