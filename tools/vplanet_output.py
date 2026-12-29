@@ -19,9 +19,9 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_SCHEMA = ROOT / "schemas" / "v1" / "vplanet-output-manifest.schema.json"
 
-_BODY_RE = re.compile(r"^\\s*-+\\s*BODY:\\s*(?P<name>.+?)\\s*-+\\s*$", re.IGNORECASE)
-_OUTPUT_RE = re.compile(r"^\\s*Output Order:\\s*(?P<columns>.+?)\\s*$", re.IGNORECASE)
-_COLUMN_RE = re.compile(r"(?P<name>[A-Za-z][A-Za-z0-9_]*)\\[(?P<unit>[^\\[\\]]+)\\]")
+_BODY_RE = re.compile(r"^\s*-+\s*BODY:\s*(?P<name>.+?)\s*-+\s*$", re.IGNORECASE)
+_OUTPUT_RE = re.compile(r"^\s*Output Order:\s*(?P<columns>.+?)\s*$", re.IGNORECASE)
+_COLUMN_RE = re.compile(r"(?P<name>[A-Za-z][A-Za-z0-9_]*)\[(?P<unit>[^\[\]]+)\]")
 
 
 class VPLanetOutputError(ValueError):
