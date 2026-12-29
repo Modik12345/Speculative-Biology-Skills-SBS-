@@ -5,6 +5,7 @@
 **Source branch:** main  
 **Source SHA:** c003c0469577af36d0eda10dc9ae7d8362f1c8b6  
 **Result branch:** stage/00-architecture-compatibility-and-data-contracts  
+**Pull request:** https://github.com/Modik12345/Speculative-Biology-Skills-SBS-/pull/1 (draft)  
 **Scope:** architecture, host compatibility, metadata and schemas only. No scientific calculation or next-stage modelling.
 
 ## Completed artifacts
@@ -21,7 +22,11 @@
 - Two canonical portable skills for contract authoring and stage handoffs.
 - Lightweight repository, schema and result-index validation tools; CI, result-validation and release workflows.
 
-## Additional Specbio source\n\n- `wizzeh/skills@c22571cddec23943a31f88e24ce0b7e0be3dd7c2`; Specbio SKILL.md blob `7e2b13743764adf18a10fa47e850f31097a71a05`; constraints blob `cb3072f9449f7684825315a9fae07e176cbc474a`; upstream root license GPL-3.0.\n\n## Confirmed upstream revisions
+## Additional Specbio source
+
+- `wizzeh/skills@c22571cddec23943a31f88e24ce0b7e0be3dd7c2`; Specbio SKILL.md blob `7e2b13743764adf18a10fa47e850f31097a71a05`; constraints blob `cb3072f9449f7684825315a9fae07e176cbc474a`; upstream root license GPL-3.0.
+
+## Confirmed upstream revisions
 
 - Worldbuilding Codex: alainator/worldcodex@4f58f2b42fb6bdb5efbfd24839f91298670c0e39.
 - K-Dense Scientific Agents: K-Dense-AI/scientific-agents@98c7fae46648724e1a43a1f2b207b0c82fcc462e.
@@ -34,20 +39,22 @@
 - ExoPlaSim current source: 348d4795d04759e2c1acc3624263aec339faf6a5; source metadata says 3.4.2 while latest release tag checked is v3.4.1.
 - Discopt Speciation current main: 3a28368b0a0096e00304705b299b936cade770f9; release v0.2.0.
 
-## Verification (to be completed on the branch)
+## Verification
 
-| Check | Result | Notes |
+| Check | Result | Evidence / notes |
 |---|---|---|
-| JSON schema syntax and local refs | NOT RUN | Run via python tools/validate_repo.py / CI |
-| Contract fixtures | NOT RUN | Run via python -m unittest discover -s tests -v |
-| CI workflow | NOT RUN | Must inspect the pull-request run after opening the PR |
-| Solver smoke tests | NOT RUN | Explicitly outside Plan 00 |
-| Codex/Claude live host invocation | NOT RUN | Host mapping is design/source-inspection only |
+| Repository, schema definitions, skills/frontmatter, local Markdown links and pinned Actions | PASS | PR run `CI` #1, job `contracts-and-skills`; `python tools/validate_repo.py` printed `Repository validation passed.` |
+| Contract/unit and fixture tests | PASS | `python -m unittest discover -s tests -v`; 8 tests ran, all passed. |
+| Result-index validator | PASS (empty initial index) | `python tools/validate_results.py --report ...`; 0 manifests checked, 0 errors; report uploaded as Actions artifact. |
+| Pull-request GitHub Actions | PASS | `CI` run 52473745330 and `Validate result manifests` run 52473745233 both completed with conclusion `success`. |
+| Release packaging workflow | NOT RUN | Tag-triggered; no release tag was created as part of Plan 00. |
+| Solver smoke tests | NOT RUN | Explicitly outside Plan 00; no scientific models executed. |
+| Codex/Claude live host invocation | NOT RUN | Host mapping is source-inspection/design only; no live runtime test was claimed. |
 
 ## Unresolved / why PARTIAL
 
 1. The prior PLAN_specbio_worldcodex_integration.md is named in the master plan but absent from the checked target tree; no retrievable copy was identified.
-2. The authoritative Specbio repository/source path is unknown. Its real API and data model must not be inferred from this proposed SBS boundary.
+2. The linked Specbio skill repository is identified, but the authoritative Ellieworld project repository containing the world/biology documents and any executable project integration remains unidentified. Its API and data model must not be inferred from this proposed SBS boundary.
 3. ExoPlaSim source metadata and latest published release tag differ (3.4.2 versus v3.4.1); the actual stage run must pin the selected immutable source.
 4. Per-grid Landlab component support, especially any icosphere workflow, remains untested.
 
