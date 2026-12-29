@@ -44,7 +44,7 @@
 | Check | Result | Evidence / notes |
 |---|---|---|
 | Repository, schema definitions, skills/frontmatter, local Markdown links and pinned Actions | PASS | PR run `CI` #1, job `contracts-and-skills`; `python tools/validate_repo.py` printed `Repository validation passed.` |
-| Contract/unit and fixture tests | PASS | `python -m unittest discover -s tests -v`; 8 tests ran, all passed. |
+| Contract/unit and fixture tests | PASS | `python -m unittest discover -s tests -v`; 12 tests ran, all passed. |
 | Result-index validator | PASS (empty initial index) | `python tools/validate_results.py --report ...`; 0 manifests checked, 0 errors; report uploaded as Actions artifact. |
 | Pull-request GitHub Actions | PASS | `CI` run 52473745330 and `Validate result manifests` run 52473745233 both completed with conclusion `success`. |
 | Release packaging workflow | NOT RUN | Tag-triggered; no release tag was created as part of Plan 00. |
