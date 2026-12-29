@@ -82,7 +82,18 @@ Plan 01 получает schema skeleton StellarSystem, tool compatibility regis
 5. Сначала создать минимальный smoke test и проверить интерфейс. Не выдавать план/пример из документации за тест, выполненный в проекте.
 6. Работать в GitHub stage branch и через PR. Не делать push/commit, если подключённый GitHub account не имеет write-доступа; не перезаписывать канон без явного разрешения автора.
 
-## 8. Результат проверки и текущий handoff (2026-12-29)\n\nПодготовительная реализация ведётся в ветке `stage/00-architecture-compatibility-and-data-contracts`; `main` не изменялся. Состояние этапа зафиксировано как `PARTIAL` в [handoff](../../architecture/HANDOFFS/PLAN_00_ARCHITECTURE_COMPATIBILITY_AND_DATA_CONTRACTS.md).\n\n- Worldbuilding Codex и Codex host-механизмы не тождественны: первый использует Claude Code `.claude` commands/hooks; у Codex есть собственные `.agents/skills` и `AGENTS.md`. См. `HOST_COMPATIBILITY.md`.\n- Ссылка master-plan на `wizzeh/skills/skills/specbio` проверена: это portable skill для Ellieworld, не универсальная библиотека или solver. Файлы `SKILL.md` и `references/constraints.md` доступны; проектные документы `phylogeny.md`, `naming-morphemes.md`, `mat-bestiary.md`, `ocean-ecology.md` в этом upstream-репозитории отсутствуют. Skill лицензирован GPL-3.0, поэтому его текст не скопирован в MIT SBS; сохранены ссылка и точные SHA.\n- Старый `PLAN_specbio_worldcodex_integration.md` отсутствует в доступном целевом `main`; Plan 09 остаётся источником намерения выполнить world-agnostic refactor, но не заменяет проверку реального исходного проекта.\n- Solver versions and commit pins, CI contract, schema registry and local-run policy are documented in architecture. Никаких scientific models не запускалось.\n\n## 9. Начальный запрос для нового чата
+## 8. Результат проверки и текущий handoff (2026-12-29)
+
+Подготовительная реализация ведётся в ветке `stage/00-architecture-compatibility-and-data-contracts`; `main` не изменялся. Состояние этапа зафиксировано как `PARTIAL` в [handoff](../../architecture/HANDOFFS/PLAN_00_ARCHITECTURE_COMPATIBILITY_AND_DATA_CONTRACTS.md).
+
+- Worldbuilding Codex и Codex host-механизмы не тождественны: первый использует Claude Code `.claude` commands/hooks; у Codex есть собственные `.agents/skills` и `AGENTS.md`. См. `HOST_COMPATIBILITY.md`.
+- Ссылка master-plan на `wizzeh/skills/skills/specbio` проверена: это portable skill для Ellieworld, не универсальная библиотека или solver. Файлы `SKILL.md` и `references/constraints.md` доступны; проектные документы `phylogeny.md`, `naming-morphemes.md`, `mat-bestiary.md`, `ocean-ecology.md` в этом upstream-репозитории отсутствуют. Skill лицензирован GPL-3.0, поэтому его текст не скопирован в MIT SBS; сохранены ссылка и точные SHA.
+- Старый `PLAN_specbio_worldcodex_integration.md` отсутствует в доступном целевом `main`; Plan 09 остаётся источником намерения выполнить world-agnostic refactor, но не заменяет проверку реального исходного проекта.
+- Solver versions and commit pins, CI contract, schema registry and local-run policy are documented in architecture. Никаких scientific models не запускалось.
+- GitHub Actions для PR завершились успешно: `CI` выполнил `tools/validate_repo.py` и 8 unit/fixture tests (`Ran 8 tests ... OK`); `Validate result manifests` завершился с `PASS`, 0 manifests checked и 0 errors.
+- Эти проверки подтверждают структуру/контракты и валидатор пустого индекса; они не являются запуском научных solver-моделей или проверкой runtime-интеграции Codex/Claude.
+
+## 9. Начальный запрос для нового чата
 
 Скопировать в отдельный чат:
 
