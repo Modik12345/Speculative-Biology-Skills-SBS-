@@ -6,7 +6,8 @@ SBS связывает проверяемые модели планетарно�
 
 - **Plan 00 — PARTIAL:** архитектурная основа, совместимость хостов, метаданные, контракты и CI scaffolding подготовлены.
 - **Plan 01–13:** не реализованы в рамках этого изменения.
-- **Specbio upstream:** исходный код и прежний integration plan не обнаружены в проверенных доступных источниках; граница интеграции зафиксирована как unverified.
+- **Specbio upstream:** найден `wizzeh/skills/skills/specbio` — Ellieworld-specific Agent Skill, не solver/API. Полный worldbuilding source Ellieworld отсутствует в проверенном публичном дереве; граница адаптера остаётся design-only/unverified.
+- **Исторический интеграционный план:** сохранён в [`docs/speculative-biology-skills/reference/PLAN_specbio_worldcodex_integration.md`](docs/speculative-biology-skills/reference/PLAN_specbio_worldcodex_integration.md).
 
 ## Навигация
 
