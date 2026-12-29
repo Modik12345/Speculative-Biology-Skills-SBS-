@@ -4,7 +4,7 @@ SBS связывает проверяемые модели планетарно�
 
 ## Текущая стадия
 
-- **Plan 00 — PARTIAL:** архитектурная основа, совместимость хостов, метаданные, контракты и CI scaffolding подготовлены.
+- **Plan 00 — DONE в Draft PR #1:** архитектурная основа, совместимость хостов, metadata, контракты и CI прошли проверку; PR ожидает авторского review/merge, `main` пока не изменён.
 - **Plan 01–13:** не реализованы в рамках этого изменения.
 - **Specbio upstream:** найден `wizzeh/skills/skills/specbio` — Ellieworld-specific Agent Skill, не solver/API. Полный worldbuilding source Ellieworld отсутствует в проверенном публичном дереве; граница адаптера остаётся design-only/unverified.
 - **Исторический интеграционный план:** сохранён в [`docs/speculative-biology-skills/reference/PLAN_specbio_worldcodex_integration.md`](docs/speculative-biology-skills/reference/PLAN_specbio_worldcodex_integration.md).
