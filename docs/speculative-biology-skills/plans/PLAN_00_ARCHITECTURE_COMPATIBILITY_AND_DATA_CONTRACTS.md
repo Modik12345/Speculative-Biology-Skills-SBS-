@@ -13,11 +13,21 @@
 
 **Предыдущие этапы:** Нет. Это первый подготовительный план.
 
-**Входные данные:** Старый `PLAN_specbio_worldcodex_integration.md` (на проверенном `main` отсутствует), новый master-plan, целевой репозиторий `Modik12345/Speculative-Biology-Skills-SBS-` (ветка `main`, MIT `LICENSE` уже есть), доступные upstream Codex/Specbio и каталоги выбранных инструментов.
+**Входные данные:** исторический план [`PLAN_specbio_worldcodex_integration.md`](../reference/PLAN_specbio_worldcodex_integration.md), новый master-plan, целевой репозиторий `Modik12345/Speculative-Biology-Skills-SBS-` (в `main` уже находятся LICENSE и комплект планов; реализация Plan 00 ведётся в stage branch / PR #1), upstream Worldbuilding Codex, Specbio skill и каталоги выбранных инструментов.
 
 **Навыки:** Codex `planning-worldbuilding`, `interrogating-design`, `canon-rules`, `writing-science`, `verifying-completion`; K-Dense profiles использовать только для консультации по узким решениям. Geoscience `using-geoscience-skills` — только для маршрутизации выбранных геонаучных процедур.
 
 **Программы и библиотеки:** Git/GitHub, GitHub Actions, GitHub CLI (`gh`), JSON Schema/Pydantic для контрактов, Markdown/YAML для metadata. Только проектирование CI и среды локальных расчётов; полноценные научные модели не запускать.
+
+### Разделение источников Specbio и Ellieworld
+
+Не смешивать три разных источника:
+
+1. Исторический интеграционный план SBS — [`reference/PLAN_specbio_worldcodex_integration.md`](../reference/PLAN_specbio_worldcodex_integration.md), написан в рамках этой работы и сохранён как исторический документ.
+2. Публичный upstream skill — [`wizzeh/skills/skills/specbio/SKILL.md`](https://github.com/wizzeh/skills/blob/c22571cddec23943a31f88e24ce0b7e0be3dd7c2/skills/specbio/SKILL.md) и его [`references/constraints.md`](https://github.com/wizzeh/skills/blob/c22571cddec23943a31f88e24ce0b7e0be3dd7c2/skills/specbio/references/constraints.md). Это Ellieworld-specific Agent Skill и краткая сводка физических ограничений, а не solver/API и не полный архив мира.
+3. Исходные worldbuilding-данные Ellieworld, на которые ссылается skill: `phylogeny.md`, `naming-morphemes.md`, `mat-bestiary.md`, `ocean-ecology.md`, `ellieworld.md` и IR-photosynthesis design. Они отсутствуют в проверенном публичном дереве `wizzeh/skills`; их авторитетный источник пока не установлен.
+
+**Ключевая трактовка:** Ellieworld — исходный мир/legacy case, связанный с существующим Specbio, а не отдельная обязательная программная зависимость. В Plan 00 достаточно зафиксировать источник, границу и лицензию. Отсутствие полного набора Ellieworld-материалов не блокирует архитектурные контракты Plan 00, но ограничивает полноту будущего регрессионного fixture и рефакторинга Plans 09–10. До получения канонических материалов допустим только явно `PARTIAL` fixture из опубликованного `constraints.md`; нельзя придумывать филогению, виды или экологические данные.
 
 ### В границах этого плана
 
