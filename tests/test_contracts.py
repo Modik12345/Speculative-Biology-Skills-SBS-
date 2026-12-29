@@ -53,6 +53,60 @@ class ContractRegistryTests(unittest.TestCase):
         }
         self.assertTrue(expected.issubset(self.schema["$defs"]))
 
+
+    def minimal_run_manifest(self) -> dict:
+        return {
+            "schema_version": "1.0.0",
+            "record_type": "RunManifest",
+            "epistemic_status": "derived",
+            "provenance": {
+                "source_type": "fixture",
+                "source_id": "run-manifest-test",
+                "method": "schema-condition-test",
+                "author_decision": {"decision_status": "not_required"},
+            },
+            "run_id": "test-run-001",
+            "stage_id": "test",
+            "source_revision": {
+                "commit": "0" * 40,
+                "worktree_clean": True,
+            },
+            "command": {"executable": "fixture", "argv": []},
+            "toolchain": [{"name": "fixture-tool", "version": "0"}],
+            "environment": {"name": "fixture-env", "os": "test"},
+            "inputs": [],
+            "outputs": [],
+            "run_status": "planned",
+        }
+
+    def test_planned_run_manifest_may_omit_timestamps(self) -> None:
+        manifest = self.minimal_run_manifest()
+        self.assertEqual(list(self.validator("RunManifest").iter_errors(manifest)), [])
+
+    def test_running_run_manifest_requires_started_at(self) -> None:
+        manifest = self.minimal_run_manifest()
+        manifest["run_status"] = "running"
+        self.assertTrue(list(self.validator("RunManifest").iter_errors(manifest)))
+
+    def test_completed_run_manifest_requires_finish_time_and_exit_code(self) -> None:
+        manifest = self.minimal_run_manifest()
+        manifest.update({
+            "run_status": "completed",
+            "started_at": "2026-12-29T08:00:00Z",
+        })
+        errors = list(self.validator("RunManifest").iter_errors(manifest))
+        self.assertTrue(errors)
+
+    def test_completed_run_manifest_accepts_required_timestamps_and_exit_code(self) -> None:
+        manifest = self.minimal_run_manifest()
+        manifest.update({
+            "run_status": "completed",
+            "started_at": "2026-12-29T08:00:00Z",
+            "finished_at": "2026-12-29T08:01:00Z",
+            "exit_code": 0,
+        })
+        self.assertEqual(list(self.validator("RunManifest").iter_errors(manifest)), [])
+
     def test_traits_and_functions_are_separate(self) -> None:
         organism = self.schema["$defs"]["WorldBiologyOutput"]["allOf"][1]["properties"]["organisms"]["items"]["properties"]
         self.assertIn("trait_annotations", organism)
